@@ -1182,10 +1182,11 @@ jobs:
               "    }\n"
               "    buildTypes {"
           )
-          if "solar-ngoc-giau.keystore" not in g:
-              g = g.replace("    buildTypes {", signing_block, 1)
-          if "signingConfig signingConfigs.release" not in g:
-              g = re.sub(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", g, count=1)
+                  if "signingConfig signingConfigs.release" not in g:
+                  g = re.sub(r"(buildTypes\s*\{[\s\S]*?release\s*\{)", r"\1\n            signingConfig signingConfigs.release", g, count=1)
+              if "solar-ngoc-giau.keystore" not in g:
+                  g = g.replace("    buildTypes {", sign, 1)
+
 
           with open(gradle_path, "w", encoding="utf-8") as f:
               f.write(g)
